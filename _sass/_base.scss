@@ -208,7 +208,144 @@ ul.task-list input[type="checkbox"] {
 }
 
 .profile.float-right {
-  margin-left: 1rem;
+  margin-left: 1.5rem;
+}
+
+// Social icons under the profile photo
+.profile-social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 0.75rem;
+
+  a {
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--global-text-color);
+    opacity: 0.85;
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease;
+
+    i::before {
+      color: inherit;
+    }
+
+    // optical balance: solid GitHub disc reads heavier, thin Scholar mark lighter
+    .fa-github {
+      font-size: 0.9em;
+    }
+
+    .ai-google-scholar {
+      font-size: 1.1em;
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+      opacity: 1;
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+  }
+}
+
+// Home intro: subtitle + bio beside the photo. On wide screens the photo's
+// centre lines up with the centre of the text; the icon row hangs below the
+// photo so it doesn't shift that centre.
+.about-intro {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-bottom: 2.75rem; // room for the icon row hanging below the photo
+
+  .about-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .about-photo {
+    flex: 0 0 26%;
+    width: 26%;
+    position: relative;
+
+    figure {
+      margin-bottom: 0;
+    }
+
+    .profile-social {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+    }
+  }
+
+  .about-photo-left {
+    order: -1;
+  }
+
+  .about-bio > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Personal quote at the end of the bio: lighter than the theme's blockquote
+.about-quote {
+  background: transparent;
+  border-left: 2px solid var(--global-theme-color);
+  margin: 1.25rem 0 0;
+  padding: 0.15rem 0 0.15rem 1rem;
+  font-size: 1rem;
+
+  p {
+    font-style: italic;
+    color: var(--global-text-color);
+  }
+
+  .about-quote-by {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// Phones: subtitle, then photo + icons, then bio
+@media (max-width: 575.98px) {
+  .about-intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    .about-text {
+      display: contents;
+    }
+
+    .desc {
+      order: 1;
+    }
+
+    .about-photo {
+      order: 2;
+      flex: none;
+      width: 70%;
+      margin: 0 auto 1.5rem;
+
+      .profile-social {
+        position: static;
+      }
+    }
+
+    .about-bio {
+      order: 3;
+    }
+  }
+
+  .profile-social {
+    justify-content: center;
+    gap: 1.75rem;
+  }
 }
 
 .profile.float-left {
@@ -217,7 +354,7 @@ ul.task-list input[type="checkbox"] {
 
 @media (min-width: 576px) {
   .profile {
-    width: 30%;
+    width: 26%;
 
     .address {
       p {
@@ -285,6 +422,13 @@ ul.task-list input[type="checkbox"] {
 
   .navbar-brand {
     color: var(--global-text-color);
+  }
+
+  // Name in the navbar: larger and medium weight so it reads as the site title
+  .navbar-brand.title {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
   }
 
   .navbar-nav .nav-item .nav-link {

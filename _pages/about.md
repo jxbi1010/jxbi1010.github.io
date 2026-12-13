@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: CS Ph.D. Candidate at <a href='https://www.nus.edu.sg/'>National University of Singapore</a>.
+subtitle: CS Ph.D. Candidate at <a href='https://www.nus.edu.sg/'>NUS</a> | A half-stack robot engineer and scientist.
 
 profile:
   align: right
@@ -24,21 +24,15 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am Ph.D. candidate at NUS, advised by Prof. [Harold Soh](https://haroldsoh.com/) who leads the [CLeAR](https://clear-nus.github.io/) lab.
-Previously, I obtained my bachelor degree from EEE, NTU.
+I am advised by Prof. [Harold Soh](https://haroldsoh.com/), who leads the [CLeAR](https://clear-nus.github.io/) lab.
+Previously, I obtained my bachelor's degree from EEE, NTU.
 
-My current reasrch focus on data-efficient imitation learning methods for robot manipulation, e.g. learning action from visual demostration and improve VLA models for contact-rich tasks with tactile feedback.
-I have also worked on constrained reinforcement learning for fair allocation and policy transfer.
+My current research focuses on [agentic robots]({{ '/publications/' | relative_url }}#agentic-robot) and [contact-rich manipulation]({{ '/publications/' | relative_url }}#tactile).
+I have also worked on [imitation learning]({{ '/publications/' | relative_url }}#imitation-learning) and [constrained RL]({{ '/publications/' | relative_url }}#constrained-decision-making).
 
 In the long run, I aim to build adaptive, reactive and self-explorable robot systems that can work effectively and collaborate seamlessly with humans in daily life scenarios.
 
-<p style="font-family: 'Caveat', cursive; font-size: 1.7rem; line-height: 1.3; margin-top: 1.5rem;">
-  Feel free to reach out —
-  <img class="email-img email-light" src="{{ '/assets/img/email-light.png' | relative_url }}" alt="jxbi1010 [at] gmail [dot] com" style="height: 1.15em; vertical-align: -0.22em;">
-  <img class="email-img email-dark" src="{{ '/assets/img/email-dark.png' | relative_url }}" alt="jxbi1010 [at] gmail [dot] com" style="height: 1.15em; vertical-align: -0.22em;">
-</p>
-<style>
-  .email-dark { display: none; }
-  html[data-theme="dark"] .email-light { display: none; }
-  html[data-theme="dark"] .email-dark { display: inline; }
-</style>
+<blockquote class="about-quote">
+  <p>Just like humans, robot systems are modular and will never be a single end-to-end model. At the very least we should build robots that make good use of their modules: perception, planning, learning and control.</p>
+  <span class="about-quote-by">— Dr. to be in the agentic robot era</span>
+</blockquote>

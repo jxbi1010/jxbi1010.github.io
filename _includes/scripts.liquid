@@ -334,3 +334,17 @@
 {% if site.newsletter.enabled %}
   <script defer src="{{ '/assets/js/newsletter.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+
+<!--
+  Open every absolute http(s) link in a new tab. The link-attributes plugin
+  skips links on this site's own domain, such as the project pages under
+  jxbi1010.github.io/htt-gh-page/; the site's own pages use relative links.
+-->
+<script>
+  document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach(function (a) {
+    a.target = '_blank';
+    var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+    if (rel.indexOf('noopener') === -1) rel.push('noopener');
+    a.setAttribute('rel', rel.join(' '));
+  });
+</script>

@@ -1,0 +1,85 @@
+---
+---
+{%- comment -%}
+  Compact publication entry for the home page: venue badge, title, all authors
+  (first 3 + "et al." when more than 10), venue/year, award pill and small text links.
+{%- endcomment -%}
+{%- assign author_array_size = entry.author_array | size -%}
+{%- if author_array_size > 10 -%}
+  {%- assign light_author_limit = 3 -%}
+{%- else -%}
+  {%- assign light_author_limit = author_array_size -%}
+{%- endif -%}
+{%- assign self_index = -1 -%}
+{%- for author in entry.author_array -%}
+  {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+  {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+    {%- assign self_index = forloop.index0 -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if entry.website -%}
+  {%- assign title_url = entry.website -%}
+{%- elsif entry.arxiv -%}
+  {%- assign title_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}
+{%- else -%}
+  {%- assign title_url = null -%}
+{%- endif -%}
+<div class="pub-light" id="light-{{ entry.key }}">
+  <span class="pub-light-venue">{{ entry.abbr }}</span>
+  <div class="pub-light-body">
+    <div class="pub-light-title">
+      {%- if title_url -%}
+        <a href="{{ title_url }}">{{ entry.title }}</a>
+      {%- else -%}
+        {{ entry.title }}
+      {%- endif -%}
+    </div>
+    <div class="pub-light-authors">
+      {%- capture authors -%}
+        {%- for author in entry.author_array limit: light_author_limit -%}
+          {%- unless forloop.first %}, {% endunless -%}
+          {%- if forloop.index0 == self_index -%}
+            <u>{{ author.first }} {{ author.last }}</u>
+          {%- else -%}
+            {{ author.first }} {{ author.last }}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if author_array_size > light_author_limit -%}
+          {%- if self_index >= light_author_limit -%}
+            {%- assign me = entry.author_array[self_index] -%}
+            , …, <u>{{ me.first }} {{ me.last }}</u>
+          {%- endif -%}
+          {{- ' ' -}}<span class="pub-light-etal">et al.</span>
+        {%- endif -%}
+      {%- endcapture -%}
+      {{- authors | strip -}}
+    </div>
+    <div class="pub-light-meta">
+      {%- if entry.type == 'article' -%}
+        {%- assign venue = entry.journal -%}
+      {%- else -%}
+        {%- assign venue = entry.booktitle -%}
+      {%- endif -%}
+      <em>{{ venue }}</em>
+      {%- if entry.year %}, {{ entry.year }}{% endif %}
+      {%- if entry.award_name %}
+        <span class="pub-light-award"><i class="fa-solid fa-trophy"></i> {{ entry.award_name }}</span>
+      {%- endif %}
+    </div>
+    <div class="pub-light-links">
+      {%- if entry.arxiv -%}
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+      {%- endif -%}
+      {%- if entry.code -%}
+        <a href="{{ entry.code }}">Code</a>
+      {%- endif -%}
+      {%- if entry.dataset -%}
+        <a href="{{ entry.dataset }}">Dataset</a>
+      {%- endif -%}
+      {%- if entry.website -%}
+        <a href="{{ entry.website }}">Website</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

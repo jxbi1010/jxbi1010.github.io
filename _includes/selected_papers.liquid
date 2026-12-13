@@ -1,3 +1,160 @@
-<div class="publications">
-  {% bibliography --group_by none --query @*[selected=true]* %}
+<div class="pub-tabs" role="tablist">
+  <button type="button" class="pub-tab active" role="tab" aria-selected="true" data-pub-pane="selected">Selected</button>
+  <button type="button" class="pub-tab" role="tab" aria-selected="false" data-pub-pane="agentic">Agentic Robot</button>
+  <button type="button" class="pub-tab" role="tab" aria-selected="false" data-pub-pane="tactile">Contact-Rich Manipulation</button>
+  <button type="button" class="pub-tab" role="tab" aria-selected="false" data-pub-pane="imitation">Imitation Learning</button>
+  <button type="button" class="pub-tab" role="tab" aria-selected="false" data-pub-pane="constrained">Constrained RL</button>
 </div>
+
+<div class="publications pub-light-list">
+  <div class="pub-pane active" data-pub-pane="selected" role="tabpanel">
+    {% bibliography --group_by none --template bib_light --query @*[selected=true]* %}
+  </div>
+  <div class="pub-pane" data-pub-pane="agentic" role="tabpanel">
+    {% bibliography --group_by none --template bib_light --query @*[category=agentic]* %}
+  </div>
+  <div class="pub-pane" data-pub-pane="tactile" role="tabpanel">
+    {% bibliography --group_by none --template bib_light --query @*[category=tactile]* %}
+  </div>
+  <div class="pub-pane" data-pub-pane="imitation" role="tabpanel">
+    {% bibliography --group_by none --template bib_light --query @*[category=imitation]* %}
+  </div>
+  <div class="pub-pane" data-pub-pane="constrained" role="tabpanel">
+    {% bibliography --group_by none --template bib_light --query @*[category=constrained]* %}
+  </div>
+</div>
+
+<style>
+  .pub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.25rem 0 1rem;
+  }
+  .pub-tab {
+    font-size: 0.82rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--global-divider-color);
+    background: transparent;
+    color: var(--global-text-color-light);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pub-tab:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+  .pub-tab.active {
+    background: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+  .pub-pane {
+    display: none;
+  }
+  .pub-pane.active {
+    display: block;
+    animation: pubFade 0.2s ease;
+  }
+  @keyframes pubFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .publications.pub-light-list {
+    margin-top: 0;
+  }
+  .pub-light-list ol.bibliography {
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  .pub-light-list ol.bibliography li {
+    list-style: none;
+    margin-bottom: 0.9rem;
+  }
+  .pub-light {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .pub-light-venue {
+    flex: 0 0 4.2rem;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0;
+    margin-top: 0.15rem;
+    border-radius: 4px;
+    color: #fff;
+    background: var(--global-theme-color);
+  }
+  .pub-light-body {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .pub-light-title {
+    font-weight: 600;
+  }
+  .pub-light-title a {
+    color: var(--global-text-color);
+  }
+  .pub-light-title a:hover {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+  .pub-light-authors,
+  .pub-light-meta {
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+  .pub-light-etal {
+    font-style: italic;
+  }
+  .pub-light-award {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-style: normal;
+    color: #8a5a00;
+    background: #fff3d6;
+  }
+  html[data-theme='dark'] .pub-light-award {
+    color: #ffd479;
+    background: rgba(255, 196, 0, 0.15);
+  }
+  .pub-light-links {
+    font-size: 0.78rem;
+    margin-top: 0.1rem;
+  }
+  .pub-light-links a {
+    margin-right: 0.75rem;
+  }
+  .pub-light-links a::before {
+    content: '↗ ';
+    opacity: 0.6;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.pub-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var name = tab.getAttribute('data-pub-pane');
+      document.querySelectorAll('.pub-tab').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.pub-pane').forEach(function (p) {
+        p.classList.toggle('active', p.getAttribute('data-pub-pane') === name);
+      });
+    });
+  });
+</script>
