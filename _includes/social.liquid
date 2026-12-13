@@ -11,7 +11,16 @@
     {% when 'discord_id' %}
       <a href="https://discord.com/users/{{ social[1] }}" title="Discord"><i class="fa-brands fa-discord"></i></a>
     {% when 'email' %}
-      <a href="mailto:{{ social[1] | encode_email }}" title="email"><i class="fa-regular fa-envelope"></i></a>
+      {% assign email_parts = social[1] | split: '@' %}
+      <a
+        href="#"
+        class="email-copy"
+        title="Show and copy email address"
+        role="button"
+        data-user="{{ email_parts[0] }}"
+        data-domain="{{ email_parts[1] }}"
+        ><i class="fa-regular fa-envelope"></i
+      ></a>
     {% when 'facebook_id' %}
       <a href="https://facebook.com/{{ social[1] }}" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
     {% when 'flickr_id' %}
@@ -36,6 +45,8 @@
       <a href="http://lattes.cnpq.br/{{ social[1] }}" target="_blank" title="Lattes"><i class="ai ai-lattes"></i></a>
     {% when 'leetcode_id' %}
       <a href="https://leetcode.com/u/{{ social[1] }}/" target="_blank" title="LeetCode"><i class="si si-leetcode"></i></a>
+    {% when 'xiaohongshu_url' %}
+      <a href="{{ social[1] }}" title="Xiaohongshu (RED)"><span class="xhs-badge" aria-label="Xiaohongshu">小红书</span></a>
     {% when 'linkedin_username' %}
       <a href="https://www.linkedin.com/in/{{ social[1] }}" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     {% when 'mastodon_username' %}

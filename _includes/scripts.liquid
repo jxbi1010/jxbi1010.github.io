@@ -348,3 +348,94 @@
     a.setAttribute('rel', rel.join(' '));
   });
 </script>
+
+<!--
+  Email icon: hovering (or keyboard focus) shows the address in a small bubble;
+  clicking copies it. On touch screens a tap shows the bubble and copies at once.
+-->
+<script>
+  document.querySelectorAll('.email-copy').forEach(function (btn) {
+    var email = btn.dataset.user + '@' + btn.dataset.domain;
+    var row = btn.parentElement;
+    var bubble = document.createElement('div');
+    bubble.className = 'email-bubble';
+    bubble.setAttribute('role', 'status');
+    var addr = document.createElement('span');
+    addr.className = 'email-bubble-addr';
+    addr.textContent = email;
+    var note = document.createElement('span');
+    note.className = 'email-bubble-note';
+    bubble.appendChild(addr);
+    bubble.appendChild(note);
+    row.appendChild(bubble);
+
+    var hideTimer;
+    var show = function (text, autoHideMs) {
+      note.textContent = text;
+      bubble.classList.add('show');
+      clearTimeout(hideTimer);
+      if (autoHideMs) {
+        hideTimer = setTimeout(hide, autoHideMs);
+      }
+    };
+    var hide = function () {
+      clearTimeout(hideTimer);
+      bubble.classList.remove('show');
+    };
+
+    var copy = function (done) {
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(ta);
+        done(ok);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    };
+
+    var hovering = false;
+    btn.addEventListener('mouseenter', function () {
+      hovering = true;
+      show('Click to copy');
+    });
+    btn.addEventListener('mouseleave', function () {
+      hovering = false;
+      hideTimer = setTimeout(hide, 200);
+    });
+    bubble.addEventListener('mouseenter', function () {
+      clearTimeout(hideTimer);
+    });
+    bubble.addEventListener('mouseleave', function () {
+      if (!hovering) hideTimer = setTimeout(hide, 200);
+    });
+    btn.addEventListener('focus', function () {
+      show('Click to copy');
+    });
+    btn.addEventListener('blur', function () {
+      if (!hovering) hide();
+    });
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      copy(function (ok) {
+        // keep the bubble while the pointer is on the icon; on touch screens hide it after a few seconds
+        show(ok ? 'Copied to clipboard' : 'Select to copy', hovering ? 0 : 4000);
+      });
+    });
+  });
+</script>
